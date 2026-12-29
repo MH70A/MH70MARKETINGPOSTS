@@ -6,18 +6,18 @@
     
     <!-- Meta Tags Optimized for GEO & Local Search -->
     <title>MH70 Marketing W.L.L | Training, Educational & Marketing Solutions Bahrain</title>
-    <meta name="description" content="MH70 Marketing W.L.L (CR: 178680-1) offers integrated corporate training workshops, educational support, and commercial marketing operations in Muharraq, Kingdom of Bahrain.">
+    <meta name="description" content="MH70 Marketing W.L.L (CR: 178680-1) offers integrated corporate training workshops, educational support, and commercial marketing operations in Muharraq, Kingdom of Bahrain & GCC.">
     
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mh70marketing.com/">
     <meta property="og:title" content="MH70 Marketing W.L.L | Premium Training & Marketing Solutions">
-    <meta property="og:description" content="Pioneering corporate training workshops, educational support, and cross-border marketing solutions in the Kingdom of Bahrain.">
+    <meta property="og:description" content="Pioneering corporate training workshops, educational support, and cross-border marketing solutions in the Kingdom of Bahrain and GCC.">
     <meta property="og:image" content="https://mh70marketing.com/book-cover.webp">
 
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://mh70marketing.com/">
     <meta property="twitter:title" content="MH70 Marketing W.L.L | Premium Training & Marketing">
-    <meta property="twitter:description" content="Pioneering corporate training workshops, educational support, and cross-border marketing solutions in the Kingdom of Bahrain.">
+    <meta property="twitter:description" content="Pioneering corporate training workshops, educational support, and cross-border marketing solutions in the Kingdom of Bahrain and GCC.">
     <meta property="twitter:image" content="https://mh70marketing.com/book-cover.webp">
 
     <!-- Google Analytics GA4 -->
@@ -41,7 +41,7 @@
     <link href="dist/output.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Schema Markup JSON-LD for AI Search Engines & Author Entity Recognition -->
+    <!-- Schema Markup JSON-LD for AI Search Engines, Author Entity Recognition & Event -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -77,6 +77,29 @@
             "https://t.me/mh70academy",
             "https://t.me/MH70AcademyBot"
           ]
+        },
+        {
+          "@type": "Event",
+          "name": "3D MAX — From Zero to Hero (Free Workshop)",
+          "startDate": "2026-12-30T20:00:00+03:00",
+          "endDate": "2026-12-30T22:00:00+03:00",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "location": {
+            "@type": "VirtualLocation",
+            "url": "https://chat.whatsapp.com/IBDB8sPro7IIp1Tn92ofTs?s=cl&p=a&iam=2"
+          },
+          "description": "ورشة عمل مجانية لتعلم أساسيات 3D Max من الصفر إلى الاحتراف، تنظيم MH70 Marketing W.L.L.",
+          "organizer": {
+            "@id": "https://mh70marketing.com/#organization"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://forms.gle/S4269BXVag2yDyQR6",
+            "price": "0",
+            "priceCurrency": "BHD",
+            "availability": "https://schema.org/InStock"
+          }
         },
         {
           "@type": "Person",
@@ -229,11 +252,9 @@
                 document.documentElement.style.setProperty('--ticker-h', '0px');
                 return;
             }
-            // Keep "tomorrow" / "today" correct as the date changes
             const label = now >= workshopDay ? 'اليوم ' : (now >= workshopDay - DAY ? 'غداً ' : '');
             ticker.querySelector('.ticker-day').textContent = label;
 
-            // Repeat the message so the loop is seamless; screen readers get it once
             const group = ticker.querySelector('.ticker-group');
             const item = group.firstElementChild;
             for (let i = 0; i < 2; i++) {
@@ -937,12 +958,8 @@
         <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeArticleModal()"></div>
         <div class="relative bg-brand-card border border-white/10 rounded-3xl p-6 md:p-8 max-w-2xl w-full max-h-[85vh] overflow-y-auto text-sm leading-relaxed shadow-2xl">
             <button onclick="closeArticleModal()" class="absolute top-4 right-4 text-brand-muted hover:text-white" aria-label="Close Article Modal"><i class="fas fa-times text-xl"></i></button>
-            <div id="article-modal-content" class="space-y-4">
-                <!-- Full article content will be injected here -->
-            </div>
-            <div class="mt-8 pt-4 border-t border-white/10 flex gap-3 justify-end" id="article-modal-actions">
-                <!-- Action buttons -->
-            </div>
+            <div id="article-modal-content" class="space-y-4"></div>
+            <div class="mt-8 pt-4 border-t border-white/10 flex gap-3 justify-end" id="article-modal-actions"></div>
         </div>
     </div>
 
@@ -956,9 +973,7 @@
                 <h3 id="quiz-modal-title" class="text-xl font-bold text-white mb-2">Interactive Quiz</h3>
                 <p class="text-xs text-brand-muted">Test your comprehension for this article topic below.</p>
             </div>
-            <div id="quiz-modal-body" class="space-y-4 text-brand-muted">
-                <!-- Quiz questions injected safely here -->
-            </div>
+            <div id="quiz-modal-body" class="space-y-4 text-brand-muted"></div>
             <button onclick="closeQuizModal()" class="w-full mt-6 py-3 rounded-xl bg-brand-accent text-brand-dark font-bold hover:bg-amber-400 transition-all">Close Quiz</button>
         </div>
     </div>
@@ -1075,20 +1090,21 @@
       }
     </script>
 
-    <!-- Core Interactive Application Script (With Full Article Reader Window & Direct GitHub Dynamic Sync) -->
+    <!-- Core Interactive Application Script -->
     <script>
         let cart = [];
         let allArticles = [];
         let visibleCount = 6;
-        const CACHE_KEY = 'mh70_articles_cache_v2';
-        const CACHE_TIME_KEY = 'mh70_articles_cache_time_v2';
-        const CACHE_DURATION = 1800000; // 30 minutes in milliseconds
 
-        /* Strict Sanitization Helper (Anti-XSS Protection) */
         function escapeHTML(str) {
             if (typeof str !== 'string') return '';
             return str.replace(/[&<>'"]/g, 
                 tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+        }
+
+        function stripMarkdown(str) {
+            if (typeof str !== 'string') return '';
+            return str.replace(/[#*`_~>-]/g, ' ').replace(/\s+/g, ' ').trim();
         }
 
         function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
@@ -1132,7 +1148,6 @@
         function updateCartUI() {
             const container = document.getElementById('cart-items');
             const total = cart.length;
-            
             document.getElementById('cart-count').textContent = total;
             document.getElementById('cart-total-items').textContent = total;
 
@@ -1177,11 +1192,10 @@
             }).catch((error) => alert("Submission error: " + error));
         }
 
-        /* Improved Text-to-Speech Engine */
         function speakText(index) {
             if ('speechSynthesis' in window && allArticles[index]) {
                 window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(allArticles[index].body);
+                const utterance = new SpeechSynthesisUtterance(stripMarkdown(allArticles[index].body));
                 const isArabic = /[\u0600-\u06FF]/.test(allArticles[index].body);
                 utterance.lang = isArabic ? 'ar-SA' : 'en-US';
                 window.speechSynthesis.speak(utterance);
@@ -1190,7 +1204,6 @@
             }
         }
 
-        /* Full Article Modal Reader Engine */
         function readFullArticle(index) {
             if (!allArticles[index]) return;
             const art = allArticles[index];
@@ -1201,11 +1214,11 @@
 
             contentEl.innerHTML = `
                 <div class="relative overflow-hidden rounded-2xl mb-6 aspect-video bg-brand-card">
-                    <img src="${escapeHTML(art.image)}" alt="Article Cover" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://mh70marketing.com/book-cover.webp';">
+                    <img src="${escapeHTML(art.image)}" alt="${escapeHTML(art.title)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://mh70marketing.com/book-cover.webp';">
                 </div>
                 <h2 class="text-2xl font-bold text-white mb-4" dir="${isArabic ? 'rtl' : 'ltr'}">${escapeHTML(art.title)}</h2>
                 <div class="text-brand-muted leading-relaxed space-y-3 max-h-[40vh] overflow-y-auto pr-2" dir="${isArabic ? 'rtl' : 'ltr'}">
-                    ${escapeHTML(art.body).replace(/\n/g, '<br>')}
+                    ${escapeHTML(stripMarkdown(art.body)).replace(/\n/g, '<br>')}
                 </div>
             `;
 
@@ -1225,7 +1238,6 @@
             modal.classList.remove('flex');
         }
 
-        /* Multi-Skill Quiz Engine */
         function startQuiz(index) {
             if (!allArticles[index]) return;
 
@@ -1235,7 +1247,7 @@
             const titleEl = document.getElementById('quiz-modal-title');
             const bodyEl = document.getElementById('quiz-modal-body');
 
-            titleEl.textContent = `${isArabic ? 'اختبار تفاؤلي' : 'Interactive Quiz'}: ${art.title}`;
+            titleEl.textContent = `${isArabic ? 'اختبار تفاعلي' : 'Interactive Quiz'}: ${art.title}`;
 
             const cleanBody = art.body.replace(/[#*`_~]/g, '');
             const sentences = cleanBody.split(/[.!?\n]/).filter(s => s.trim().length > 15);
@@ -1312,7 +1324,6 @@
             `).join('');
         }
 
-        /* Smart Context Image Matching Engine */
         function getSmartContextImage(title, body, fileName) {
             const text = (title + " " + body + " " + fileName).toLowerCase();
 
@@ -1332,7 +1343,6 @@
             return 'https://mh70marketing.com/book-cover.webp';
         }
 
-        /* Direct Real-Time GitHub Sync & Article Engine */
         async function fetchArticles() {
             const grid = document.getElementById('news-grid');
             renderSkeletons();
@@ -1346,7 +1356,7 @@
             let files = [];
             for (let path of paths) {
                 try {
-                    const response = await fetch(path + '?t=' + Date.now()); // Force fresh fetch bypassing GitHub cache
+                    const response = await fetch(path + '?t=' + Date.now());
                     if (response.ok) {
                         const data = await response.json();
                         if (Array.isArray(data) && data.length > 0) {
@@ -1373,7 +1383,6 @@
                         const imageMatch = text.match(/(?:image|cover|thumbnail|featured_image):\s*["']?(.*?)["']?$/m);
                         const bodyText = text.replace(/---[\s\S]*?---/, '').trim();
 
-                        // Publish date from the post, falling back to the date in the file name
                         const dateMatch = text.match(/^date:\s*["']?(.*?)["']?\s*$/m);
                         const publishedAt = Date.parse(dateMatch ? dateMatch[1] : '') || Date.parse(file.name.slice(0, 10)) || 0;
 
@@ -1400,9 +1409,7 @@
                     }
                 }
 
-                // Newest posts first
                 allArticles.sort((a, b) => b.publishedAt - a.publishedAt);
-
                 renderArticles();
             } catch (err) {
                 console.error("Error loading news:", err);
@@ -1428,10 +1435,10 @@
                 card.innerHTML = `
                     <div onclick="readFullArticle(${index})">
                         <div class="relative overflow-hidden rounded-xl mb-4 aspect-video bg-brand-card">
-                            <img src="${escapeHTML(art.image)}" alt="Article Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null;this.src='https://mh70marketing.com/book-cover.webp';">
+                            <img src="${escapeHTML(art.image)}" alt="${escapeHTML(art.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null;this.src='https://mh70marketing.com/book-cover.webp';">
                         </div>
                         <h3 class="text-lg font-bold mb-2 text-white group-hover:text-brand-accent transition-colors" dir="auto">${escapeHTML(art.title)}</h3>
-                        <p class="text-brand-muted text-sm line-clamp-3 mb-4" dir="auto">${escapeHTML(art.body.substring(0, 150))}...</p>
+                        <p class="text-brand-muted text-sm line-clamp-3 mb-4" dir="auto">${escapeHTML(stripMarkdown(art.body).substring(0, 150))}...</p>
                     </div>
                     <div class="flex gap-2 mt-2 pt-2 border-t border-white/10">
                         <button class="news-btn news-btn-primary" onclick="readFullArticle(${index})">Read 📖</button>
