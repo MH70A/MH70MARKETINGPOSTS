@@ -181,10 +181,71 @@
         .news-btn-primary { background: #fbbf24; color: #0f172a; }
         .news-btn-primary:hover { background: #fde047; }
         @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+        /* Announcement ticker: --ticker-h offsets the fixed navbar, hero and anchor scrolling */
+        :root { --ticker-h: 40px; }
+        html { scroll-padding-top: var(--ticker-h); }
+        #navbar { top: var(--ticker-h); }
+        #hero { padding-top: calc(5rem + var(--ticker-h)); }
+        #ticker { position: fixed; top: 0; left: 0; right: 0; height: var(--ticker-h); z-index: 50; display: flex; align-items: center; overflow: hidden; background: #fbbf24; color: #0f172a; font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Geeza Pro', Arial, sans-serif; font-size: 0.9rem; font-weight: 700; }
+        #ticker[hidden] { display: none; }
+        #ticker:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; }
+        .ticker-cta { flex: none; height: 100%; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #0f172a; color: #fbbf24; white-space: nowrap; }
+        .ticker-window { flex: 1; min-width: 0; overflow: hidden; direction: ltr; }
+        .ticker-track { display: flex; width: max-content; min-width: 200%; animation: ticker 50s linear infinite; }
+        .ticker-group { flex: 1 0 50%; display: flex; justify-content: space-around; }
+        .ticker-item { direction: rtl; white-space: nowrap; padding: 0 2rem; }
+        #ticker:hover .ticker-track, #ticker:focus-visible .ticker-track { animation-play-state: paused; }
+        @media (max-width: 639px) { .ticker-cta-more { display: none; } }
+        @keyframes ticker { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+        @media (prefers-reduced-motion: reduce) {
+            .ticker-window { overflow-x: auto; direction: rtl; }
+            .ticker-track { animation: none; min-width: 0; }
+            .ticker-group + .ticker-group, .ticker-item + .ticker-item { display: none; }
+        }
         .skeleton { animation: pulse 1.5s infinite ease-in-out; background: rgba(255, 255, 255, 0.05); }
     </style>
 </head>
 <body class="antialiased">
+
+    <!-- Workshop announcement ticker (hides itself after 30 December 2026, Bahrain time) -->
+    <a id="ticker" class="notranslate" translate="no" lang="ar" dir="rtl" href="https://chat.whatsapp.com/IBDB8sPro7IIp1Tn92ofTs?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+        <span class="ticker-window">
+            <span class="ticker-track">
+                <span class="ticker-group">
+                    <span class="ticker-item">🎓 ورشة عمل مجانية: 3D Max من الصفر إلى الاحتراف — <span class="ticker-day"></span>الأربعاء 30 ديسمبر 2026 — الساعة 8 مساءً بتوقيت السعودية والبحرين / 7 مساءً بتوقيت القاهرة</span>
+                </span>
+            </span>
+        </span>
+        <span class="ticker-cta"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span>انضم<span class="ticker-cta-more"> عبر واتساب</span></span></span>
+    </a>
+    <script>
+        (function () {
+            const ticker = document.getElementById('ticker');
+            const now = Date.now();
+            const workshopDay = Date.parse('2026-12-30T00:00:00+03:00');
+            const DAY = 86400000;
+            if (now >= workshopDay + DAY) {
+                ticker.hidden = true;
+                document.documentElement.style.setProperty('--ticker-h', '0px');
+                return;
+            }
+            // Keep "tomorrow" / "today" correct as the date changes
+            const label = now >= workshopDay ? 'اليوم ' : (now >= workshopDay - DAY ? 'غداً ' : '');
+            ticker.querySelector('.ticker-day').textContent = label;
+
+            // Repeat the message so the loop is seamless; screen readers get it once
+            const group = ticker.querySelector('.ticker-group');
+            const item = group.firstElementChild;
+            for (let i = 0; i < 2; i++) {
+                const copy = item.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                group.appendChild(copy);
+            }
+            const secondGroup = group.cloneNode(true);
+            secondGroup.setAttribute('aria-hidden', 'true');
+            group.parentNode.appendChild(secondGroup);
+        })();
+    </script>
 
     <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -238,7 +299,7 @@
         </div>
     </nav>
 
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 overflow-hidden">
             <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl"></div>
             <div class="absolute top-40 -left-20 w-72 h-72 bg-white/5 rounded-full blur-3xl"></div>
@@ -1312,6 +1373,10 @@
                         const imageMatch = text.match(/(?:image|cover|thumbnail|featured_image):\s*["']?(.*?)["']?$/m);
                         const bodyText = text.replace(/---[\s\S]*?---/, '').trim();
 
+                        // Publish date from the post, falling back to the date in the file name
+                        const dateMatch = text.match(/^date:\s*["']?(.*?)["']?\s*$/m);
+                        const publishedAt = Date.parse(dateMatch ? dateMatch[1] : '') || Date.parse(file.name.slice(0, 10)) || 0;
+
                         let imageUrl = getSmartContextImage(titleMatch[1], bodyText, file.name);
 
                         if (imageMatch && imageMatch[1] && imageMatch[1].trim() !== '') {
@@ -1327,12 +1392,16 @@
                         allArticles.push({
                             title: titleMatch[1],
                             image: imageUrl,
-                            body: bodyText
+                            body: bodyText,
+                            publishedAt
                         });
                     } catch (singleErr) {
                         console.error("Error reading single article file:", singleErr);
                     }
                 }
+
+                // Newest posts first
+                allArticles.sort((a, b) => b.publishedAt - a.publishedAt);
 
                 renderArticles();
             } catch (err) {
