@@ -31,9 +31,6 @@
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7611501560301556" crossorigin="anonymous"></script>
 
-    <!-- Netlify Identity Widget Header Script -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +38,7 @@
     <link href="dist/output.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Schema Markup JSON-LD for AI Search Engines, Author Entity Recognition & Event -->
+    <!-- Schema Markup JSON-LD for AI Search Engines & Author Entity Recognition -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -77,29 +74,6 @@
             "https://t.me/mh70academy",
             "https://t.me/MH70AcademyBot"
           ]
-        },
-        {
-          "@type": "Event",
-          "name": "3D MAX — From Zero to Hero (Free Workshop)",
-          "startDate": "2026-12-30T20:00:00+03:00",
-          "endDate": "2026-12-30T22:00:00+03:00",
-          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "location": {
-            "@type": "VirtualLocation",
-            "url": "https://chat.whatsapp.com/IBDB8sPro7IIp1Tn92ofTs?s=cl&p=a&iam=2"
-          },
-          "description": "ورشة عمل مجانية لتعلم أساسيات 3D Max من الصفر إلى الاحتراف، تنظيم MH70 Marketing W.L.L.",
-          "organizer": {
-            "@id": "https://mh70marketing.com/#organization"
-          },
-          "offers": {
-            "@type": "Offer",
-            "url": "https://forms.gle/S4269BXVag2yDyQR6",
-            "price": "0",
-            "priceCurrency": "BHD",
-            "availability": "https://schema.org/InStock"
-          }
         },
         {
           "@type": "Person",
@@ -205,8 +179,8 @@
         .news-btn-primary:hover { background: #fde047; }
         @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
 
-        /* Dual Permanent News Tickers: --ticker-h offsets fixed navbar, hero and anchor scrolling */
-        :root { --ticker-h: 72px; }
+        /* Dual Permanent News Tickers + Live TradingView Strip */
+        :root { --ticker-h: 122px; }
         html { scroll-padding-top: calc(var(--ticker-h) + 5rem); }
         #navbar { top: var(--ticker-h); }
         #hero { padding-top: calc(6rem + var(--ticker-h)); }
@@ -218,6 +192,7 @@
             z-index: 55;
             font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Geeza Pro', Arial, sans-serif;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            background: #0f172a;
         }
         .ticker-row {
             height: 36px;
@@ -318,6 +293,12 @@
         .ticker-row:focus-within .ticker-track {
             animation-play-state: paused;
         }
+        .tv-ticker-wrap {
+            height: 50px;
+            overflow: hidden;
+            background: #0f172a;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+        }
         @media (max-width: 639px) {
             .ticker-cta-more { display: none; }
             .ticker-label-text { display: inline; }
@@ -336,7 +317,7 @@
 </head>
 <body class="antialiased">
 
-    <!-- Permanent Dual News Tickers -->
+    <!-- Permanent Dual News Tickers + Live TradingView Ticker -->
     <div id="tickers-wrapper" class="notranslate" translate="no" lang="ar" dir="rtl">
         <!-- Row 1: Dynamic Latest Posts from MH70 News/Blog -->
         <div class="ticker-row ticker-row--latest" aria-label="أحدث المنشورات والأخبار">
@@ -353,7 +334,7 @@
             </div>
         </div>
 
-        <!-- Row 2: Economy, Business, Education, Stock Market, Gold, Jobs & Advertising CTA -->
+        <!-- Row 2: Official Links for Economy, Business, Education, Stock Market, Gold, Jobs & Advertising CTA -->
         <div class="ticker-row ticker-row--market" aria-label="أخبار الاقتصاد والبيزنس والتعليم والبورصة والذهب وفرص العمل">
             <span class="ticker-label">
                 <i class="fas fa-chart-line" aria-hidden="true"></i>
@@ -362,15 +343,15 @@
             <div class="ticker-window">
                 <div class="ticker-track ticker-track--market" id="market-ticker-track">
                     <div class="ticker-group">
-                        <span class="ticker-item">📈 <strong>البورصة والأسواق:</strong> متابعة مستمرة لمؤشرات الأسهم والأسواق الخليجية والعالمية</span>
+                        <span class="ticker-item">📈 <a href="https://www.bahrainbourse.com" target="_blank" rel="noopener noreferrer"><strong>البورصة والأسواق:</strong> تابع أحدث بيانات بورصة البحرين مباشرة</a></span>
                         <span class="ticker-item">•</span>
-                        <span class="ticker-item">🥇 <strong>الذهب والعملات:</strong> رصد يومي لتحركات أسعار الذهب والمعادن الثمينة</span>
+                        <span class="ticker-item">🥇 <a href="https://www.cbb.gov.bh" target="_blank" rel="noopener noreferrer"><strong>الذهب والعملات:</strong> التقارير الرسمية من مصرف البحرين المركزي</a></span>
                         <span class="ticker-item">•</span>
-                        <span class="ticker-item">💼 <strong>الاقتصاد والبيزنس:</strong> أحدث تقارير الأعمال وريادة الشركات في البحرين والخليج</span>
+                        <span class="ticker-item">💼 <a href="https://www.bna.bh" target="_blank" rel="noopener noreferrer"><strong>الاقتصاد والبيزنس:</strong> آخر الأخبار الاقتصادية من وكالة أنباء البحرين</a></span>
                         <span class="ticker-item">•</span>
-                        <span class="ticker-item">🎓 <strong>التعليم والتدريب:</strong> ورش عمل وبرامج تطوير مهارات مستمرة لجميع التخصصات</span>
+                        <span class="ticker-item">🎓 <a href="https://www.tamkeen.bh" target="_blank" rel="noopener noreferrer"><strong>التعليم والتدريب:</strong> برامج الدعم والتدريب من تمكين</a></span>
                         <span class="ticker-item">•</span>
-                        <span class="ticker-item">🧑‍💻 <strong>فرص العمل:</strong> تابع أحدث الوظائف والفرص المهنية المتاحة في السوق</span>
+                        <span class="ticker-item">🧑‍💻 <a href="https://www.mlsd.gov.bh" target="_blank" rel="noopener noreferrer"><strong>فرص العمل:</strong> استكشف الوظائف والفرص المهنية عبر وزارة العمل</a></span>
                         <span class="ticker-item">•</span>
                         <span class="ticker-item">📢 <a href="https://wa.me/97333344715?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%86%D8%B4%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20MH70%20Marketing" target="_blank" rel="noopener noreferrer"><strong>أعلن معنا:</strong> ندعو الشركات والأفراد والمؤسسات لنشر إعلاناتهم عبر موقعنا — تواصل معنا الآن</a></span>
                     </div>
@@ -381,6 +362,29 @@
                 <span>أعلن معنا<span class="ticker-cta-more"> الآن</span></span>
             </a>
         </div>
+
+        <!-- Row 3: Live TradingView Ticker Tape (Gold, Currencies, Oil, S&P 500) -->
+        <div class="tv-ticker-wrap" dir="ltr">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+                {
+                  "symbols": [
+                    { "proName": "OANDA:XAUUSD", "title": "الذهب (Gold)" },
+                    { "proName": "FX:EURUSD", "title": "يورو/دولار" },
+                    { "proName": "FX:GBPUSD", "title": "إسترليني/دولار" },
+                    { "proName": "TVC:UKOIL", "title": "نفط برنت" },
+                    { "proName": "FOREXCOM:SPXUSD", "title": "مؤشر S&P 500" }
+                  ],
+                  "showSymbolLogo": true,
+                  "isTransparent": false,
+                  "displayMode": "adaptive",
+                  "colorTheme": "dark",
+                  "locale": "ar_AE"
+                }
+                </script>
+            </div>
+        </div>
     </div>
 
     <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300" id="navbar">
@@ -389,7 +393,7 @@
                 <a href="#" class="flex items-center gap-3 group">
                     <div class="w-12 h-12 bg-gradient-to-br from-white to-brand-accent rounded-lg flex items-center justify-center overflow-hidden">
                         <img src="logo.webp" alt="MH70 Marketing W.L.L Bahrain Corporate Logo" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
-                        <span style="display:none;" class="text-brand-dark font-bold text-xl">M</span>
+                        <span class="hidden text-brand-dark font-bold text-xl">M</span>
                     </div>
                     <div class="flex flex-col">
                         <span class="text-xl font-bold tracking-tight text-white">MH70 <span class="text-brand-accent">MARKETING</span></span>
@@ -953,7 +957,7 @@
 
                     <div class="lg:col-span-2 glass rounded-3xl p-8 md:p-10 border border-white/10">
                         <h3 class="text-2xl font-bold mb-6 text-white">Send us a Message</h3>
-                        <form name="contact" method="POST" data-netlify="true" onsubmit="handleFormSubmit(event, 'Thank you! Your message has been sent successfully. We will get back to you soon.')" class="space-y-6">
+                        <form name="contact" action="https://formspree.io/f/mzegwown" method="POST" onsubmit="handleFormSubmit(event, 'Thank you! Your message has been sent successfully. We will get back to you soon.')" class="space-y-6">
                             <input type="hidden" name="form-name" value="contact">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
@@ -990,7 +994,7 @@
             <div class="max-w-4xl mx-auto px-4 text-center">
                 <h2 class="text-3xl font-bold mb-3">Join our Mailing List</h2>
                 <p class="text-brand-muted mb-8 max-w-md mx-auto text-sm">Subscribe with your name and email to receive corporate updates in Bahrain.</p>
-                <form name="newsletter" method="POST" data-netlify="true" onsubmit="handleFormSubmit(event, 'Thank you! You have been successfully subscribed to our mailing list.')" class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                <form name="newsletter" action="https://formspree.io/f/mzegwown" method="POST" onsubmit="handleFormSubmit(event, 'Thank you! You have been successfully subscribed to our mailing list.')" class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
                     <input type="hidden" name="form-name" value="newsletter">
                     
                     <label for="news-subscriberName" class="sr-only">Your Full Name</label>
@@ -1012,7 +1016,7 @@
                     <div class="flex items-center gap-3 mb-6">
                         <div class="w-10 h-10 bg-gradient-to-br from-white to-brand-accent rounded-lg flex items-center justify-center overflow-hidden">
                             <img src="logo.webp" alt="MH70 Marketing W.L.L Footer Branding Logo" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
-                            <span style="display:none;" class="text-brand-dark font-bold text-lg">M</span>
+                            <span class="hidden text-brand-dark font-bold text-lg">M</span>
                         </div>
                         <div>
                             <span class="text-xl font-bold tracking-tight text-white">MH70 <span class="text-brand-accent">MARKETING</span></span>
@@ -1103,7 +1107,7 @@
                 <h3 class="text-2xl font-bold text-white">Service Inquiry</h3>
             </div>
             
-            <form name="service_inquiry" method="POST" data-netlify="true" onsubmit="handleFormSubmit(event, 'Thank you! Your service inquiry has been submitted. We will contact you shortly.')" class="space-y-4">
+            <form name="service_inquiry" action="https://formspree.io/f/mzegwown" method="POST" onsubmit="handleFormSubmit(event, 'Thank you! Your service inquiry has been submitted. We will contact you shortly.')" class="space-y-4">
                 <input type="hidden" name="form-name" value="service_inquiry">
                 <input type="hidden" name="selected_services" id="hidden-cart-input">
                 <div class="grid grid-cols-2 gap-4">
@@ -1158,7 +1162,7 @@
             <div class="space-y-4 text-brand-muted">
                 <p>At MH70 Marketing W.L.L., safeguarding your personal identity data is a primary commitment. This policy describes how we collect and securely process corporate submission details.</p>
                 <h4 class="text-white font-semibold">1. Collected Information</h4>
-                <p>We process first and last names, email entities, and international mobile records supplied directly via Netlify forms for inquiry routing. For newsletter subscribers, only name and email entities are gathered.</p>
+                <p>We process first and last names, email entities, and international mobile records supplied directly via Formspree for inquiry routing. For newsletter subscribers, only name and email entities are gathered.</p>
                 <h4 class="text-white font-semibold">2. Data Security & Storage</h4>
                 <p>All data points are cryptographically routed and stored safely. Information is used exclusively by our administration team in Muharraq to establish active B2B or B2C contact channels.</p>
             </div>
@@ -1192,24 +1196,12 @@
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 
-    <!-- Netlify Identity Redirect Helper Script -->
-    <script>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", user => {
-          if (!user) {
-            window.netlifyIdentity.on("login", () => {
-              document.location.href = "/admin/";
-            });
-          }
-        });
-      }
-    </script>
-
     <!-- Core Interactive Application Script -->
     <script>
         let cart = [];
         let allArticles = [];
         let visibleCount = 6;
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mzegwown';
 
         // Duplicate market ticker group once for seamless infinite loop
         (function initMarketTicker() {
@@ -1327,12 +1319,34 @@
             event.preventDefault();
             const form = event.target;
             const formData = new FormData(form);
-            formData.append('form-name', form.getAttribute('name'));
-            fetch('/', { method: 'POST', headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(formData).toString() })
-            .then(() => {
-                alert(successMessage); form.reset();
-                if (form.getAttribute('name') === 'service_inquiry') { cart = []; updateCartUI(); closeCheckout(); toggleCart(); }
-            }).catch((error) => alert("Submission error: " + error));
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+
+            fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            })
+            .then(async (response) => {
+                if (response.ok) {
+                    alert(successMessage);
+                    form.reset();
+                    if (form.getAttribute('name') === 'service_inquiry') {
+                        cart = [];
+                        updateCartUI();
+                        closeCheckout();
+                        toggleCart();
+                    }
+                } else {
+                    const data = await response.json().catch(() => ({}));
+                    const errMsg = (data.errors && data.errors.map(e => e.message).join(', ')) || 'Please check your details and try again.';
+                    alert('Submission error: ' + errMsg);
+                }
+            })
+            .catch(() => alert('Network error. Please try again later.'))
+            .finally(() => {
+                if (submitBtn) submitBtn.disabled = false;
+            });
         }
 
         function speakText(index) {
@@ -1499,7 +1513,7 @@
             let files = [];
             for (let path of paths) {
                 try {
-                    const response = await fetch(path + '?t=' + Date.now());
+                    const response = await fetch(path);
                     if (response.ok) {
                         const data = await response.json();
                         if (Array.isArray(data) && data.length > 0) {
@@ -1518,7 +1532,7 @@
                 allArticles = [];
                 for (let file of markdownFiles) {
                     try {
-                        const res = await fetch(file.download_url + '?t=' + Date.now());
+                        const res = await fetch(file.download_url);
                         const text = await res.text();
                         
                         const decodedFileName = decodeURIComponent(file.name.replace('.md',''));
@@ -1533,9 +1547,9 @@
 
                         if (imageMatch && imageMatch[1] && imageMatch[1].trim() !== '') {
                             let cleanImgPath = imageMatch[1].trim();
-                            if (cleanImgPath.startsWith('http://') || cleanImgPath.startsWith('https://')) {
+                            if (cleanImgPath.startsWith('https://')) {
                                 imageUrl = cleanImgPath;
-                            } else {
+                            } else if (!cleanImgPath.startsWith('http://')) {
                                 if (!cleanImgPath.startsWith('/')) cleanImgPath = '/' + cleanImgPath;
                                 imageUrl = 'https://raw.githubusercontent.com/MH70A/MH70MARKETINGPOSTS/main' + cleanImgPath;
                             }
